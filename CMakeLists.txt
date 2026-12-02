@@ -51,6 +51,11 @@ set(PROJECT_SOURCES
   "${LIBS_DIR}/Metrics/PSNR/xPSNR_OpenCL.cpp"
   "${LIBS_DIR}/Metrics/SSIM/xSSIM.cpp"
   "${LIBS_DIR}/Metrics/SSIM/xSSIM_OpenCL.cpp"
+  
+
+  #kernels
+  "${LIBS_DIR}/Metrics/PSNR/kernels.cl"
+  "${LIBS_DIR}/Metrics/SSIM/SSIMkernels.cl"
 )
 
 add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})

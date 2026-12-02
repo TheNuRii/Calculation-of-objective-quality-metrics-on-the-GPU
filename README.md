@@ -18,6 +18,8 @@ Commandline parameters are parsed from left to right.
 |-i1  | InputFile1       | File path - input sequence 1 |
 |-nf  | NumberOfFrames   | Number of frames to be processed (optional, all=-1, default=-1) |
 |-r   | ResultFile       | Output file path for printing result(s) (optional) |
+|-ph  | PictureHeight    | Picture Height |
+|-pw  | PictureWidth     | Picture Width |
 |-ml  | MetricList       | List of quality metrics to be calculated, must be coma separated, quotes are required. "All" enables all available metrics. [PSNR, WSPSNR, IVPSNR, SSIM, MSSSIM, IVSSIM, IVMSSSIM] (optional, default="PSNR, WSPSNR, IVPSNR, IVSSIM") |
 
 # Reference

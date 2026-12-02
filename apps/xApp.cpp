@@ -77,7 +77,25 @@ bool xApp::parseCommandLine(std::vector<std::string> args, CommandLineOptions& o
             options.ListOfMetrics = args[++i];
             continue;
         }
+        
+        if (arg == "-ph") {
+            if (i + 1 >= args.size()) {
+                error = "Missing value after '-ph'.";
+                return false;
+            }
+            options.PictureHeight = std::stoi(args[++i]);
+            continue;   
+        }
 
+        if (arg == "-pw") {
+            if (i + 1 >= args.size()) {
+                error = "Missing value after '-pw'.";
+                return false;
+            }
+            options.PictureWidth = std::stoi(args[++i]);
+            continue;   
+        }
+        
         if (arg == "-h" || arg == "--help") {
             printUsage(args.empty() ? "QMIV" : args[0].c_str());
             return false;

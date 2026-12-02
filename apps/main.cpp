@@ -76,17 +76,18 @@ int32 main(int argc, char *argv[]) {
   std::string ResultStr = OpenCL.printAllData(false);
   fmt::printf(ResultStr);
   //return EXIT_SUCCESS;
-  
   //readed from commandline/config
-  std::string RefFile         = "../Materials/A97_SL_QP1_TT_v0_1920x1080_yuv420p10le.yuv";
-  std::string TestFile        = "../Materials/A97_SL_QP2_TT_v0_1920x1080_yuv420p10le.yuv";
-  std::string PSNRKernelsFile = "Metrics/PSNR/kernels.cl";
-  std::string SSIMKernelsFile = "Metrics/SSIM/SSIMkernels.cl";
-  int32       PictureWidth    = 1920;
-  int32       PictureHeight   = 1080;
-  int32       BitDepth        = 8   ;  
-  int32       ChromaFormat    = 444;
-  int32       NumberOfFrames  = -1 ;  
+  std::string RefFile         = commandLine.refFile;
+  std::string TestFile        = commandLine.testFile;
+  std::string PSNRKernelsFile = "./libs/Metrics/PSNR/kernels.cl";
+  std::string SSIMKernelsFile = "./libs/Metrics/SSIM/SSIMkernels.cl";
+  std::string IVKernelsFile   = "./libs/Metrics/IVPreProcessing/IVkernels.cl";
+  std::string OutputFile      = commandLine.outputFile;
+  int32       PictureWidth    = commandLine.PictureWidth;
+  int32       PictureHeight   = commandLine.PictureHeight;
+  int32       BitDepth        = commandLine.BitDepth;  
+  int32       ChromaFormat    = commandLine.ChromaFormat;
+  int32       NumberOfFrames  = commandLine.numberOfFrames;  
   //int32       NumberOfThreads = -1  ;
   int32       VerboseLevel    = 4   ;
   int32       BlockSize       = 8;
@@ -114,7 +115,20 @@ int32 main(int argc, char *argv[]) {
     eMetric_IVPSNR  = 1u << 2, // TODO
     eMetric_IVSSIM  = 1u << 3, // TODO
   };
-  uint32 EnabledMetrics = eMetric_IVPSNR;
+
+  uint32 EnabledMetrics = 0;
+  if (commandLine.ListOfMetrics.empty()) {
+    fmt::printf("Calc all metrics\n");
+    EnabledMetrics = eMetric_IVPSNR | eMetric_IVSSIM | eMetric_PSNR | eMetric_SSIM;
+
+  } else {
+    std::string metricsList = commandLine.ListOfMetrics;
+    if (metricsList.find("PSNR")    != std::string::npos) {EnabledMetrics |= eMetric_PSNR;}
+    if (metricsList.find("SSIM")    != std::string::npos) {EnabledMetrics |= eMetric_SSIM;}
+    if (metricsList.find("IVPSNR")  != std::string::npos) {EnabledMetrics |= eMetric_IVPSNR;}
+    if (metricsList.find("IVSSIM")  != std::string::npos) {EnabledMetrics != eMetric_IVSSIM;}
+  }
+  
 
   /*
   //check OpenMP
@@ -227,8 +241,6 @@ int32 main(int argc, char *argv[]) {
   flt64 IVPSNR_CPU_Result;
   flt64 IVPSNR_GPU_Result;
 
-  // for my laptop test NumFrame 3 
-  NumFrames = 3;
   for(int32 f = 0; f < NumFrames; f++){
     tTimePoint T0 = (VerboseLevel >= 3) ? tClock::now() : tTimePoint::min();
 

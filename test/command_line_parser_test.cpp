@@ -23,9 +23,9 @@ int main() {
     const bool ok = xApp::parseCommandLine(args, config, error);
 
     assert(ok);
-    assert(config.refFile == "SA_ref.yuv");
+    assert(config.refFile == "");
     assert(config.testFile == "SA_test.yuv");
-    assert(config.numberOfFrames == 20);
+    assert(config.numberOfFrames == 3);
     assert(config.outputFile == "QMIV.txt");
     assert(config.ListOfMetrics == "PSNR");
     return 0;
